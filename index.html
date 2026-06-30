@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Ludo Royale - Play Premium Ludo</title>
+  <meta name="description" content="Play Ludo Royale offline against smart AI or with friends. Features stunning animations, sound effects, and premium design.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+  <div id="app">
+    <!-- Lobby / Setup Screen -->
+    <div id="lobby-screen" class="screen active">
+      <div class="glass-panel lobby-panel">
+        <div class="brand">
+          <div class="logo-icon">🎲</div>
+          <h1 class="game-title">LUDO ROYALE</h1>
+          <p class="subtitle">Premium Classic Arena</p>
+        </div>
+
+        <div class="player-setup-card">
+          <h2 class="section-title">Configure Players</h2>
+          <div class="setup-grid">
+            <!-- Red Player -->
+            <div class="setup-row red-theme">
+              <div class="color-indicator red"></div>
+              <span class="player-label">Red Player</span>
+              <select id="setup-red" class="custom-select">
+                <option value="human" selected>Human</option>
+                <option value="ai">AI</option>
+                <option value="none">None</option>
+              </select>
+            </div>
+
+            <!-- Green Player -->
+            <div class="setup-row green-theme">
+              <div class="color-indicator green"></div>
+              <span class="player-label">Green Player</span>
+              <select id="setup-green" class="custom-select">
+                <option value="human">Human</option>
+                <option value="ai" selected>AI</option>
+                <option value="none">None</option>
+              </select>
+            </div>
+
+            <!-- Yellow Player -->
+            <div class="setup-row yellow-theme">
+              <div class="color-indicator yellow"></div>
+              <span class="player-label">Yellow Player</span>
+              <select id="setup-yellow" class="custom-select">
+                <option value="human">Human</option>
+                <option value="ai" selected>AI</option>
+                <option value="none">None</option>
+              </select>
+            </div>
+
+            <!-- Blue Player -->
+            <div class="setup-row blue-theme">
+              <div class="color-indicator blue"></div>
+              <span class="player-label">Blue Player</span>
+              <select id="setup-blue" class="custom-select">
+                <option value="human">Human</option>
+                <option value="ai">AI</option>
+                <option value="none" selected>None</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="lobby-actions">
+          <button id="btn-start-game" class="btn-primary">Start Match</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+      <div class="game-container">
+        <!-- Left Column: The Ludo Board -->
+        <div class="board-wrapper">
+          <svg id="ludo-board" viewBox="0 0 15 15" width="100%" height="100%">
+            <!-- Board background will be drawn dynamically via JS to keep HTML clean -->
+          </svg>
+          <!-- Overlay for tokens to allow CSS absolute animations -->
+          <div id="tokens-layer"></div>
+        </div>
+
+        <!-- Right Column: HUD & Controls -->
+        <div class="hud-panel glass-panel">
+          <div class="hud-header">
+            <h2 class="hud-title">MATCH DETAILS</h2>
+            <button id="btn-quit" class="btn-secondary">Quit</button>
+          </div>
+
+          <!-- Active Player Banner -->
+          <div id="active-player-banner" class="active-banner red">
+            <span id="active-player-name">RED PLAYER</span>
+            <span class="status-badge">YOUR TURN</span>
+          </div>
+
+          <!-- Dice Area -->
+          <div class="dice-section">
+            <div id="dice-container">
+              <div id="web-dice" class="dice-3d">
+                <div class="face face-1">
+                  <span class="dot"></span>
+                </div>
+                <div class="face face-2">
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                </div>
+                <div class="face face-3">
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                </div>
+                <div class="face face-4">
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                </div>
+                <div class="face face-5">
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                </div>
+                <div class="face face-6">
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                </div>
+              </div>
+            </div>
+            <button id="btn-roll" class="btn-primary">ROLL DICE</button>
+          </div>
+
+          <!-- Timer and Message -->
+          <div class="timer-section">
+            <div class="timer-circle-container">
+              <svg class="timer-ring" width="60" height="60">
+                <circle class="timer-ring-bg" stroke="#333" stroke-width="4" fill="transparent" r="26" cx="30" cy="30"/>
+                <circle id="timer-progress" stroke="#ff3b30" stroke-width="4" fill="transparent" r="26" cx="30" cy="30" stroke-dasharray="163.36" stroke-dashoffset="0"/>
+              </svg>
+              <span id="timer-text">30</span>
+            </div>
+            <div class="game-status-message" id="status-message">Roll the dice to begin!</div>
+          </div>
+
+          <!-- Match Log -->
+          <div class="log-container">
+            <div class="log-header">Match Log</div>
+            <div id="match-log" class="log-list">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="game-over-modal" class="modal">
+      <div class="glass-panel modal-content">
+        <span class="trophy-icon">🏆</span>
+        <h2 class="modal-title">VICTORY!</h2>
+        <p id="winner-announcement">RED PLAYER HAS WON THE MATCH!</p>
+        <button id="btn-restart" class="btn-primary">Play Again</button>
+      </div>
+    </div>
+
+    <!-- Canvas for Confetti -->
+    <canvas id="confetti-canvas"></canvas>
+  </div>
+
+  <script src="app.js?v=2"></script>
+</body>
+</html>
